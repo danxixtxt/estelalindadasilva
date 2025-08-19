@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversário!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #ffe6f0, #fff0f5);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .flowers {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: pink;
+      transform: rotate(45deg);
+      animation: rise 8s ease-in forwards;
+      opacity: 0.7;
+    }
+
+    .flower::before,
+    .flower::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: inherit;
+      border-radius: 50%;
+    }
+
+    .flower::before {
+      top: -15px;
+      left: 0;
+    }
+
+    .flower::after {
+      top: 0;
+      left: -15px;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(100vh) scale(0.6) rotate(45deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .carta {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      max-width: 600px;
+      background: #fffafa;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+      z-index: 1;
+      text-align: center;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+
+    .carta h1 {
+      color: #d6336c;
+      margin-bottom: 20px;
+    }
+
+    .carta p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.6;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .coracao {
+      font-size: 48px;
+      color: red;
+      animation: pulse 1.5s infinite;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .fofuras-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .fofura {
+      font-size: 50px;
+      animation: float 3s ease-in-out infinite;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .fofura:hover {
+      transform: scale(1.2);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .signature {
+      font-style: italic;
+      color: #d6336c;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/21/audio_91aa6d0411.mp3?filename=spring-lofi-ambient-121308.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <audio id="somClique">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_a7e4d3e5ae.mp3?filename=click-soft-112656.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="flowers" id="flowers-container"></div>
+
+  <div class="carta">
+    <h1>Feliz Aniversário, Amiga!</h1>
+    
+    <div class="fofuras-container">
+      <div class="fofura" onclick="tocarSom()">🐱</div>
+      <div class="fofura" onclick="tocarSom()">🎂</div>
+      <div class="fofura" onclick="tocarSom()">🌸</div>
+      <div class="fofura" onclick="tocarSom()">💖</div>
+    </div>
+    
+    <p>Feliz aniversário amg! Tudo de bom para você, te desejo o melhor. Saiba que você é uma das pessoas mais especiais da minha vida. Mesmo a gente não se conhecendo pessoalmente, te considero uma irmã, uma parceira.</p>
+    
+    <p>Você é a pessoa mais gentil, doce e amável que eu conheço. Obrigado por estar presente na minha vida, por compartilhar seus risos comigo, suas tristezas. Quero que você saiba que você é a melhor coisa que poderia ter acontecido na minha vida e eu sempre vou querer você presente nela, independente do que acontecer.</p>
+    
+    <p>Espero estar com você até os meus últimos dias. Você merece tudo de bom. Quando estou com você, meus dias ficam mais alegres. Sua amizade é muito especial para mim e espero que você sinta o mesmo. Que hoje seja um dia mais do que especial para você. Eu te amo muito! ❤❤❤</p>
+    
+    <div class="coracao" onclick="tocarSom()">❤️</div>
+    
+    <div class="signature">Com todo o meu carinho,<br>Seu grande amigo</div>
+  </div>
+
+  <script>
+    const flowerContainer = document.getElementById('flowers-container');
+    const somClique = document.getElementById('somClique');
+
+    function createHeartFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + '%';
+      flower.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 80%)`;
+      flowerContainer.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 8000);
+    }
+
+    setInterval(createHeartFlower, 300);
+
+    function tocarSom() {
+      somClique.currentTime = 0;
+      somClique.play();
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      const musica = document.getElementById('musica');
+      if (document.hidden) {
+        musica.pause();
+      } else {
+        musica.play();
+      }
+    });
+  </script>
+
+</body>
+</html>
